@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineup Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>⚽ Lineup Builder</h1>
+  <div class="actions">
+    <button id="btn-png" class="primary">Download PNG</button>
+    <button id="btn-svg">Download SVG</button>
+    <button id="btn-share">Copy share link</button>
+    <button id="btn-new">New lineup</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel">
+    <section>
+      <h2>Lineup</h2>
+      <label>Title <input id="title" type="text" maxlength="60"></label>
+      <label>Subtitle <input id="subtitle" type="text" maxlength="80" placeholder="e.g. Champions League final 2005"></label>
+      <label>Coach <input id="coach" type="text" maxlength="60"></label>
+      <div class="row">
+        <label>Formation <select id="formation"></select></label>
+        <button id="btn-reset" title="Put every player back in the formation's default position">Reset positions</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Players</h2>
+      <ol id="player-list" class="player-list"></ol>
+    </section>
+
+    <section>
+      <h2>Bench</h2>
+      <textarea id="bench" rows="5" placeholder="One player per line, same syntax:&#10;Dudek 1&#10;Hamann 16 [7.5]"></textarea>
+    </section>
+
+    <section>
+      <h2>Style</h2>
+      <div class="colors">
+        <span>Outfield</span>
+        <label title="Shirt"><input type="color" id="c-shirt"></label>
+        <label title="Border"><input type="color" id="c-ring"></label>
+        <label title="Number / position text"><input type="color" id="c-text"></label>
+        <span>Goalkeeper</span>
+        <label title="Shirt"><input type="color" id="c-gkShirt"></label>
+        <label title="Border"><input type="color" id="c-gkRing"></label>
+        <label title="Number / position text"><input type="color" id="c-gkText"></label>
+        <span>Arrows</span>
+        <label title="Arrow color"><input type="color" id="c-arrow"></label>
+      </div>
+      <label>Pitch
+        <select id="pitch">
+          <option value="stripes">Striped grass</option>
+          <option value="plain">Plain grass</option>
+          <option value="dark">Dark</option>
+          <option value="chalk">Chalkboard</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="help">
+      <h2>Syntax</h2>
+      <table>
+        <tr><td><code>Gerrard</code></td><td>Player name</td></tr>
+        <tr><td><code>Gerrard 8</code></td><td>Shirt number (shown on the shirt)</td></tr>
+        <tr><td><code>(C) Gerrard</code></td><td>Captain</td></tr>
+        <tr><td><code>Gerrard [8.5]</code></td><td>Rating</td></tr>
+        <tr><td><code>Gerrard | Allen</code><br><code>Gerrard / Allen</code></td><td>Substitutes (as many as you like)</td></tr>
+        <tr><td><code>Allen 65'</code></td><td>Minute of the substitution</td></tr>
+      </table>
+      <p>All together: <code>(C) Gerrard 8 [8.5] | Allen 28 65' | Reserve 30</code></p>
+      <h2>Controls</h2>
+      <ul>
+        <li><b>Drag</b> players to move them.</li>
+        <li><b>Enter</b> or <b>double-click</b> to edit the name. <b>Tab</b> jumps to the next player.</li>
+        <li>Drag the <b>blue ↗ handle</b> of the selected player to draw an arrow. Click an arrow and press <b>Delete</b> to remove it.</li>
+        <li><b>Arrow keys</b> nudge the selected player (Shift = faster).</li>
+      </ul>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div id="pitch-wrap" class="pitch-wrap">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
