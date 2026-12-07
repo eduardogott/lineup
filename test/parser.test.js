@@ -28,9 +28,18 @@ test('number only, leading number, captain at the end', () => {
   assert.equal(parseSegment('Gerrard (C)').captain, true);
 });
 
-test('substitution minute', () => {
+test('substitution minute means the player came on', () => {
   const p = parsePlayer("Gerrard | Allen 28 65' | Smicer (90+2')");
-  assert.deepEqual(p.subs.map(s => [s.name, s.number, s.minute]), [['Allen', '28', '65'], ['Smicer', null, '90+2']]);
+  assert.deepEqual(p.subs.map(s => [s.name, s.number, s.minute, s.entered]),
+    [['Allen', '28', '65', true], ['Smicer', null, '90+2', true]]);
+});
+
+test('without a minute a substitute is a reserve; a lone apostrophe means he came on', () => {
+  const p = parsePlayer("Gerrard | Reserve 28 | Allen 30 ' | O'Shea 2");
+  assert.deepEqual(p.subs.map(s => [s.name, s.number, s.minute, s.entered]),
+    [['Reserve', '28', null, false], ['Allen', '30', null, true], ["O'Shea", '2', null, false]]);
+  assert.equal(parseSegment("Allen'").entered, false); // apostrophe glued to a name is part of it
+  assert.equal(parseSegment("' Allen").entered, true);
 });
 
 test('empty text and empty substitutes', () => {

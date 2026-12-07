@@ -12,18 +12,22 @@ by Cloudflare as a static-assets Worker.
 | `Gerrard 8` | Shirt number, shown on the shirt |
 | `(C) Gerrard` | Captain |
 | `Gerrard [8.5]` | Rating, shown as a colored badge |
-| `Gerrard \| Allen` or `Gerrard / Allen` | Substitutes, as many as you like |
-| `Allen 65'` | Minute of the substitution |
+| `Gerrard \| Allen` or `Gerrard / Allen` | Allen is a reserve, shown under Gerrard on a grey background |
+| `Gerrard \| Allen 65'` | Allen came on at 65' (swap icon, highlighted) |
+| `Gerrard \| Allen '` | Allen came on, minute unknown (a lone apostrophe) |
 
-Example: `(C) Gerrard 8 [8.5] | Allen 28 65' | Reserve 30`
+You can add as many players after `|` as you like, for example
+`(C) Gerrard 8 [8.5] | Allen 28 65' | Reserve 30`.
 
 ## Controls
 
 - Drag players anywhere on the pitch.
 - Press **Enter** or double-click a player to edit the name on the pitch. **Tab** goes to the next player and **Esc** cancels.
-- Drag the blue ↗ handle of the selected player to draw a movement arrow. Click an arrow and press **Delete** to remove it, or drag its end back onto the player.
+- Drag the green ↗ handle of the selected player to draw a movement arrow. Click an arrow and press **Delete** to remove it, or drag its end back onto the player.
 - The **arrow keys** nudge the selected player. Hold **Shift** to move faster.
-- Side panel: title, subtitle, coach, 15 formations, editable position labels, bench, colors and pitch style.
+- Side panel tabs: **Team** (title, subtitle, coach, 15 formations), **Players** (all 11 at once, editable
+  position labels), **Bench** (unused substitutes, listed under the pitch) and **Style** (kits, colors, pitch).
+- **How it works** opens a guide with examples. It also opens on your first visit.
 - **Download PNG/SVG**, or **Copy share link**, which puts the whole lineup in the URL.
   The lineup is also saved automatically in your browser.
 
@@ -31,7 +35,8 @@ Example: `(C) Gerrard 8 [8.5] | Allen 28 65' | Reserve 30`
 
 ```
 public/                 the site, served as-is
-  index.html, app.js, style.css
+  index.html, app.js, style.css, favicon.svg
+  fonts/                Barlow and Barlow Condensed (SIL OFL), self-hosted; embedded into exports
   parser.js             the player syntax parser (browser and Node)
   _headers              CSP and other security headers
 test/                   node:test tests (npm test)

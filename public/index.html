@@ -3,96 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b100d">
 <title>Lineup Builder</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <h1>⚽ Lineup Builder</h1>
-  <div class="actions">
-    <button id="btn-png" class="primary">Download PNG</button>
-    <button id="btn-svg">Download SVG</button>
-    <button id="btn-share">Copy share link</button>
-    <button id="btn-new">New lineup</button>
-  </div>
-</header>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Lineup Builder">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="1.5" width="26" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <line x1="3" y1="16" x2="29" y2="16" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M11 1.5v5h10v-5M11 30.5v-5h10v5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      </svg>
+      <span>Lineup<b>Builder</b></span>
+    </a>
+    <div class="actions">
+      <button id="btn-help" class="ghost" title="How it works">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.4" r=".6" class="fill"/></svg>
+        <span class="label">How it works</span>
+      </button>
+      <button id="btn-new" class="ghost" title="New lineup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg>
+        <span class="label">New</span>
+      </button>
+      <button id="btn-share" class="ghost" title="Copy a link to this lineup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+        <span class="label">Share</span>
+      </button>
+      <div class="split">
+        <button id="btn-png" class="primary" title="Download as PNG image">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+          <span class="label">Download PNG</span>
+        </button>
+        <button id="btn-svg" class="primary narrow" title="Download as SVG (vector)">SVG</button>
+      </div>
+    </div>
+  </header>
 
-<main class="layout">
   <aside class="panel">
-    <section>
-      <h2>Lineup</h2>
-      <label>Title <input id="title" type="text" maxlength="60"></label>
-      <label>Subtitle <input id="subtitle" type="text" maxlength="80" placeholder="e.g. Champions League final 2005"></label>
-      <label>Coach <input id="coach" type="text" maxlength="60"></label>
-      <div class="row">
-        <label>Formation <select id="formation"></select></label>
-        <button id="btn-reset" title="Put every player back in the formation's default position">Reset positions</button>
-      </div>
-    </section>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="team" aria-selected="true">Team</button>
+      <button role="tab" data-tab="players" aria-selected="false">Players</button>
+      <button role="tab" data-tab="bench" aria-selected="false">Bench</button>
+      <button role="tab" data-tab="style" aria-selected="false">Style</button>
+    </nav>
 
-    <section>
-      <h2>Players</h2>
-      <ol id="player-list" class="player-list"></ol>
-    </section>
+    <div class="tab-body">
+      <section data-panel="team">
+        <label class="field">Title <input id="title" type="text" maxlength="60" placeholder="Team name"></label>
+        <label class="field">Subtitle <input id="subtitle" type="text" maxlength="80" placeholder="e.g. Champions League final · Istanbul 2005"></label>
+        <label class="field">Coach <input id="coach" type="text" maxlength="60" placeholder="Optional"></label>
+        <div class="field-head">
+          <span>Formation</span>
+          <button id="btn-reset" class="link" title="Put every player back in the formation's default position">Reset positions</button>
+        </div>
+        <div id="formations" class="formation-grid" role="radiogroup" aria-label="Formation"></div>
+      </section>
 
-    <section>
-      <h2>Bench</h2>
-      <textarea id="bench" rows="5" placeholder="One player per line, same syntax:&#10;Dudek 1&#10;Hamann 16 [7.5]"></textarea>
-    </section>
+      <section data-panel="players" hidden>
+        <ol id="player-list" class="player-list"></ol>
+        <div class="syntax">
+          <span><code>(C)</code> captain</span>
+          <span><code>8</code> number</span>
+          <span><code>[8.5]</code> rating</span>
+          <span><code>|</code> reserve</span>
+          <span><code>65'</code> came on at 65'</span>
+          <span><code>'</code> came on, time unknown</span>
+        </div>
+        <p class="muted">Example: <code>(C) Gerrard 8 [8.5] | Allen 28 65' | Biscan 25</code><br>Allen came on at 65', Biscan stayed on the bench as a reserve.</p>
+      </section>
 
-    <section>
-      <h2>Style</h2>
-      <div class="colors">
-        <span>Outfield</span>
-        <label title="Shirt"><input type="color" id="c-shirt"></label>
-        <label title="Border"><input type="color" id="c-ring"></label>
-        <label title="Number / position text"><input type="color" id="c-text"></label>
-        <span>Goalkeeper</span>
-        <label title="Shirt"><input type="color" id="c-gkShirt"></label>
-        <label title="Border"><input type="color" id="c-gkRing"></label>
-        <label title="Number / position text"><input type="color" id="c-gkText"></label>
-        <span>Arrows</span>
-        <label title="Arrow color"><input type="color" id="c-arrow"></label>
-      </div>
-      <label>Pitch
-        <select id="pitch">
-          <option value="stripes">Striped grass</option>
-          <option value="plain">Plain grass</option>
-          <option value="dark">Dark</option>
-          <option value="chalk">Chalkboard</option>
-        </select>
-      </label>
-    </section>
+      <section data-panel="bench" hidden>
+        <label class="field">Substitutes on the bench
+          <textarea id="bench" rows="12" placeholder="One player per line, same syntax:&#10;Carson 20&#10;Hamann 16 [7.5]&#10;Cissé 15"></textarea>
+        </label>
+        <p class="muted">Shown under the pitch in the image. Players who came on go next to the starter instead: <code>Kewell 7 | Šmicer 11 23'</code></p>
+      </section>
 
-    <section class="help">
-      <h2>Syntax</h2>
-      <table>
-        <tr><td><code>Gerrard</code></td><td>Player name</td></tr>
-        <tr><td><code>Gerrard 8</code></td><td>Shirt number (shown on the shirt)</td></tr>
-        <tr><td><code>(C) Gerrard</code></td><td>Captain</td></tr>
-        <tr><td><code>Gerrard [8.5]</code></td><td>Rating</td></tr>
-        <tr><td><code>Gerrard | Allen</code><br><code>Gerrard / Allen</code></td><td>Substitutes (as many as you like)</td></tr>
-        <tr><td><code>Allen 65'</code></td><td>Minute of the substitution</td></tr>
-      </table>
-      <p>All together: <code>(C) Gerrard 8 [8.5] | Allen 28 65' | Reserve 30</code></p>
-      <h2>Controls</h2>
-      <ul>
-        <li><b>Drag</b> players to move them.</li>
-        <li><b>Enter</b> or <b>double-click</b> to edit the name. <b>Tab</b> jumps to the next player.</li>
-        <li>Drag the <b>blue ↗ handle</b> of the selected player to draw an arrow. Click an arrow and press <b>Delete</b> to remove it.</li>
-        <li><b>Arrow keys</b> nudge the selected player (Shift = faster).</li>
-      </ul>
-    </section>
+      <section data-panel="style" hidden>
+        <div class="field-head"><span>Kit</span></div>
+        <div id="kits" class="kits"></div>
+        <div class="colors">
+          <span></span><small>Shirt</small><small>Border</small><small>Text</small>
+          <span>Outfield</span>
+          <input type="color" id="c-shirt" aria-label="Outfield shirt">
+          <input type="color" id="c-ring" aria-label="Outfield border">
+          <input type="color" id="c-text" aria-label="Outfield text">
+          <span>Goalkeeper</span>
+          <input type="color" id="c-gkShirt" aria-label="Goalkeeper shirt">
+          <input type="color" id="c-gkRing" aria-label="Goalkeeper border">
+          <input type="color" id="c-gkText" aria-label="Goalkeeper text">
+          <span>Arrows</span>
+          <input type="color" id="c-arrow" aria-label="Arrow color">
+        </div>
+        <div class="field-head"><span>Pitch</span></div>
+        <div id="pitches" class="pitches" role="radiogroup" aria-label="Pitch style"></div>
+      </section>
+    </div>
   </aside>
 
-  <section class="stage">
+  <main id="stage" class="stage">
     <div id="pitch-wrap" class="pitch-wrap">
-      <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lineup"></svg>
     </div>
-  </section>
-</main>
+    <p class="stage-hint">
+      <span><kbd>Drag</kbd> move</span>
+      <span><kbd>Enter</kbd> edit name</span>
+      <span><kbd>Tab</kbd> next player</span>
+      <span><kbd>↗</kbd> drag handle for arrows</span>
+    </p>
+  </main>
+</div>
 
-<div id="toast" class="toast" hidden></div>
+<dialog id="help" class="help" aria-labelledby="help-title">
+  <header>
+    <h2 id="help-title">How to build lineups</h2>
+    <button id="help-close" class="ghost icon" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div id="help-cards" class="cards"></div>
+  <footer>
+    <span><kbd>Enter</kbd> / double-click edit</span>
+    <span><kbd>Tab</kbd> next player</span>
+    <span><kbd>Esc</kbd> cancel</span>
+    <span><kbd>←↑→↓</kbd> nudge (<kbd>Shift</kbd> faster)</span>
+    <span><kbd>Delete</kbd> remove selected arrow</span>
+    <button id="help-ok" class="primary">Start building</button>
+  </footer>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
 <script src="parser.js"></script>
 <script src="app.js"></script>
 </body>
