@@ -1,0 +1,17 @@
+# A static-assets-only Worker: Cloudflare serves ./public directly, no server code.
+name = "lineup"
+compatibility_date = "2025-10-01"
+
+[assets]
+directory = "./public"
+
+# Cloudflare creates the DNS record and certificate for this hostname on deploy.
+# The gttr.com.br zone must be in the same Cloudflare account.
+routes = [
+  { pattern = "lineup.gttr.com.br", custom_domain = true }
+]
+
+workers_dev = true
+
+[observability]
+enabled = false
